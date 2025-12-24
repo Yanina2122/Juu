@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi Amor ❤️</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #ffd1dc; /* Rosado Pastel */
+            text-align: center;
+        }
+        
+        /* Estilo aplicado a todos los textos para el borde negro */
+        h1, h2, p, label {
+            color: white;
+            margin: 15px;
+            font-weight: bold;
+            text-shadow: 
+                -1px -1px 0 #000,  
+                 1px -1px 0 #000,
+                -1px  1px 0 #000,
+                 1px  1px 0 #000; /* Borde negro definido */
+        }
+
+        .container {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 25px;
+            border-radius: 20px;
+            max-width: 90%;
+            width: 500px;
+            margin: 20px;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border: 6px solid red; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        input[type="password"], input[type="text"] {
+            padding: 12px;
+            margin: 10px 0;
+            border: 2px solid #000;
+            border-radius: 10px;
+            width: calc(100% - 30px);
+            font-size: 16px;
+            text-align: center;
+        }
+
+        button {
+            background-color: #ff1493;
+            color: white;
+            padding: 12px 25px;
+            border: 2px solid #000; /* Borde negro en botones para combinar */
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: 0.3s;
+            text-shadow: 1px 1px 2px #000;
+        }
+
+        button:hover {
+            background-color: #d1107a;
+            transform: scale(1.05);
+        }
+
+        .options button {
+            display: block;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        .message {
+            margin-top: 15px;
+            color: #ff0000;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="page1">
+        <h1>✨ AVER AVER CUANTO ME CONOCES ✨</h1>
+        <img src="https://i.postimg.cc/hjNxK65y/Screenshot-2025-12-24-08-30-07-550-com-miui-gallery.jpg">
+        <h2>🔒 Ingresa la contraseña:</h2>
+        <input type="password" id="passwordInput" placeholder="DD/MM/AA">
+        <br>
+        <button onclick="checkPassword()">Avanzar ➡️</button>
+        <p class="message" id="passwordMessage"></p>
+    </div>
+
+    <div class="container" id="page2" style="display:none;">
+        <h1>🍑 ¡Desbloqueaste tu culo..! 🍑</h1>
+        <img src="https://i.postimg.cc/sg3Wfpw0/Screenshot-2025-12-24-08-30-13-062-com-miui-gallery.jpg">
+        <p>🔥✨🔥</p>
+        <button onclick="nextPage('page3')">Avanzar ⬇️</button>
+    </div>
+
+    <div class="container" id="page3" style="display:none;">
+        <h1>🛌 Nuestras mejores charlas siempre terminan en cama vageando nuestro mejor aliado 🛌</h1>
+        <img src="https://i.postimg.cc/1XdTHm43/IMG-20251224-WA0118.jpg">
+        <button onclick="nextPage('page4')">Avanzar ➡️</button>
+    </div>
+
+    <div class="container" id="page4" style="display:none;">
+        <h2>⚠️ Nada es fácil ⚠️</h2>
+        <p>Deberás pagar 3 mil pesos 💸 o responder:</p>
+        <p>¿Qué me gusta de vos? 😍</p>
+        <div class="options">
+            <button onclick="checkAnswer('page4', 'A', ['A', 'C'])">A) Sonrisa</button>
+            <button onclick="checkAnswer('page4', 'B', ['A', 'C'])">B) Cabello</button>
+            <button onclick="checkAnswer('page4', 'C', ['A', 'C'])">C) Tu culo</button>
+        </div>
+        <button style="background-color: #28a745;" onclick="payAndAdvance('page4', 3000)">Pagar 3 mil 💸</button>
+        <p class="message" id="page4Message"></p>
+    </div>
+
+    <div class="container" id="page5" style="display:none;">
+        <h1>😲 ¡¿Que es esooooo ???? 😲</h1>
+        <img src="https://i.postimg.cc/65yxGSTK/IMG-20251205-WA0602.jpg">
+        <button onclick="nextPage('page6')">Avanzar ⬇️</button>
+    </div>
+
+    <div class="container" id="page6" style="display:none;">
+        <p>Paga 3 mil pesos 💸 o responde:</p>
+        <p>Si elijo una galleta cuál sería? 🍪</p>
+        <div class="options">
+            <button onclick="checkAnswer('page6', 'A', ['A'])">A) Chocoripis</button>
+            <button onclick="checkAnswer('page6', 'B', ['A'])">B) Oreo</button>
+            <button onclick="checkAnswer('page6', 'C', ['A'])">C) Maní</button>
+        </div>
+        <p class="message" id="page6Message"></p>
+    </div>
+
+    <div class="container" id="page7" style="display:none;">
+        <p>🥰 Mi momento favorito es cuando te das la vuelta y verte la espalda de granos para empezar a tocar uno por uno 🥰</p>
+        <img src="https://i.postimg.cc/TwRZ2NBF/IMG-20251224-WA0120.jpg">
+        <button onclick="nextPage('page8')">Avanzar ➡️</button>
+    </div>
+
+    <div class="container" id="page8" style="display:none;">
+        <p>Paga 3 mil 💸 o responde:</p>
+        <p>¿Qué me gusta mas? 🍕</p>
+        <div class="options">
+            <button onclick="checkAnswer('page8', 'A', ['A'])">A) Napo</button>
+            <button onclick="checkAnswer('page8', 'B', ['A'])">B) Pizza</button>
+            <button onclick="checkAnswer('page8', 'C', ['A'])">C) Asado</button>
+        </div>
+        <p class="message" id="page8Message"></p>
+    </div>
+
+    <div class="container" id="page9" style="display:none;">
+        <h1>🔥 Nuestro lenguaje del amor 🔥<br>MUCHOS SACRIFICIOOOOOS</h1>
+        <img src="https://i.postimg.cc/LXcLBGR7/IMG-20251206-WA1196.jpg">
+        <button onclick="nextPage('page10')">Avanzar ⬇️</button>
+    </div>
+
+    <div class="container" id="page10" style="display:none;">
+        <p>Pagas 3 mil o responde:</p>
+        <p>¿Qué me gusta más? 🌦️</p>
+        <div class="options">
+            <button onclick="checkAnswer('page10', 'A', ['A'])">A) Lluvia</button>
+            <button onclick="checkAnswer('page10', 'B', ['A'])">B) Sol</button>
+            <button onclick="checkAnswer('page10', 'C', ['A'])">C) Frío</button>
+        </div>
+        <p class="message" id="page10Message"></p>
+    </div>
+
+    <div class="container" id="page11" style="display:none;">
+        <h1>🌧️ Asado bajo la lluvia ? Yo te dije que iba a llover.... "Un ratito nomás ya va a parar " casi se inunda jujuy 🌧️</h1>
+        <img src="https://i.postimg.cc/4336JzBQ/IMG-20251206-WA1195.jpg">
+        <button onclick="nextPage('page12')">Avanzar ➡️</button>
+    </div>
+
+    <div class="container" id="page12" style="display:none;">
+        <h2>💰 Paga yaaaaa deja de joder... 💰</h2>
+        <p>Paga 5 mil o responde:</p>
+        <p>¿Qué me gusta que hagamos más? 😏</p>
+        <div class="options">
+            <button onclick="checkAnswer('page12', 'A', ['A'])">A) Ver tele</button>
+            <button onclick="checkAnswer('page12', 'B', ['A'])">B) Cochinadas</button>
+            <button onclick="checkAnswer('page12', 'C', ['A'])">C) Dejarte tocar el culo</button>
+        </div>
+        <p class="message" id="page12Message"></p>
+    </div>
+
+    <div class="container" id="page13" style="display:none;">
+        <h1>👕 Amo verte así, tranquilo y bueno con ropa pero bueno que se va hacer 👕</h1>
+        <img src="https://i.postimg.cc/G3Tj8xrM/IMG-20251211-174643.jpg">
+        <button onclick="nextPage('page14')">Avanzar ⬇️</button>
+    </div>
+
+    <div class="container" id="page14" style="display:none;">
+        <p>Paga 7 mil 💸 o responde:</p>
+        <p>¿Qué me gusta mas? 🤏</p>
+        <div class="options">
+            <button onclick="checkAnswer('page14', 'B', ['B'])">A) Morderte</button>
+            <button onclick="checkAnswer('page14', 'B', ['B'])">B) Agarrarte las longas</button>
+            <button onclick="checkAnswer('page14', 'B', ['B'])">C) Agarrarte el cabello</button>
+        </div>
+        <p class="message" id="page14Message"></p>
+    </div>
+
+    <div class="container" id="page15" style="display:none;">
+        <h1>🫂 Acá se siente el amor de verdad. Dos meses de estos abrazos que me reinician la vida. 🫂</h1>
+        <img src="https://i.postimg.cc/mgYM3m6v/IMG-20251211-WA0071.jpg">
+        <button onclick="nextPage('page16')">Avanzar ➡️</button>
+    </div>
+
+    <div class="container" id="page16" style="display:none;">
+        <h1>💸 Págame mejor ya fue las preguntas 💸</h1>
+        <button onclick="nextPage('page17')">Avanzar ➡️</button>
+    </div>
+
+    <div class="container" id="page17" style="display:none;">
+        <h1>🎨 Gracias por ser tan ocurrente y dejarte 🎨</h1>
+        <img src="https://i.postimg.cc/5078YjkM/Gemini-Generated-Image-vil5xkvil5xkvil5.png">
+        <p>Paga 10.000 💸 o responde:</p>
+        <p>¿Qué me gusto este mes hacerte más y me dijiste no muchas veces?</p>
+        <p>Completa: L _ B _ A _ L</p>
+        <input type="text" id="libarialInput" placeholder="Escribe la palabra...">
+        <br>
+        <button onclick="checkLibarial()">Avanzar ✨</button>
+        <p class="message" id="page17Message"></p>
+    </div>
+
+    <div class="container" id="page18" style="display:none;">
+        <h1>❤️ Noo para ni el rojo me queda así a mi BOMBONA DE 43 AÑOS ❤️</h1>
+        <img src="https://i.postimg.cc/0j4G3rpb/IMG-20251214-232545.jpg">
+        <button onclick="nextPage('page19')">Avanzar ⬇️</button>
+    </div>
+
+    <div class="container" id="page19" style="display:none;">
+        <h2>¿Fue nuestra primer? 🥂</h2>
+        <div class="options">
+            <button onclick="nextPage('page20')">A) Cena</button>
+            <button onclick="nextPage('page20')">B) Baile</button>
+            <button onclick="nextPage('page20')">C) No ser crotos</button>
+        </div>
+    </div>
+
+    <div class="container" id="page20" style="display:none;">
+        <h1>✨ Terminar el año así, juntos y elegantes, fue lo mejor. ✨</h1>
+        <img src="https://i.postimg.cc/j2cmJ6Yq/Gemini-Generated-Image-qvchdnqvchdnqvch.png">
+        <button onclick="nextPage('page21')">Avanzar 🎁</button>
+    </div>
+
+    <div class="container" id="page21" style="display:none;">
+        <p>🗓️ 2 meses después y todavía no te devolví a la fábrica. Tan mal no nos va. Felices 60 días.</p>
+        <p>Gracias por el capibara cada regalo que me des siempre será un código elaborado por mi gracias amor ❤️</p>
+        <img src="https://i.postimg.cc/c4zb3L8L/IMG-20251224-090021.jpg">
+        <h1 style="font-size: 28px;">TE AMO BRIAN CADENA ❤️</h1>
+        <h2 style="color: yellow; text-shadow: 2px 2px 0px black;">TE VUELVO A ELEGIR EN MI 2DO MES</h2>
+        <img src="https://i.postimg.cc/J4mRDKJS/IMG-20251222-WA0881.jpg">
+        <p>👨‍❤️‍👨 60 Días de pura magia 👨‍❤️‍👨</p>
+    </div>
+
+    <script>
+        let currentPage = 'page1';
+
+        function nextPage(id) {
+            document.getElementById(currentPage).style.display = 'none';
+            document.getElementById(id).style.display = 'block';
+            currentPage = id;
+            window.scrollTo(0,0);
+        }
+
+        function checkPassword() {
+            const pass = document.getElementById('passwordInput').value;
+            if(pass === '23/12/25') {
+                nextPage('page2');
+            } else {
+                document.getElementById('passwordMessage').textContent = '❌ Esa no es la fecha, amor...';
+            }
+        }
+
+        function checkAnswer(page, ans, correct) {
+            if(correct.includes(ans)) {
+                // Lógica de navegación
+                const currentNum = parseInt(page.replace('page', ''));
+                nextPage('page' + (currentNum + 1));
+            } else {
+                document.getElementById(page+'Message').textContent = '❌ ¡Nop! Intentá de nuevo';
+            }
+        }
+
+        function payAndAdvance(page, amount) {
+            alert('¡Pago de $' + amount + ' registrado! 😂');
+            const currentNum = parseInt(page.replace('page', ''));
+            nextPage('page' + (currentNum + 1));
+        }
+
+        // Lógica corregida para la palabra LABIAL
+        function checkLibarial() {
+            const val = document.getElementById('libarialInput').value;
+            const validas = ['LABIAL', 'labial', 'Labial'];
+            
+            if(validas.includes(val)) {
+                nextPage('page18');
+            } else {
+                document.getElementById('page17Message').textContent = '❌ Escríbelo bien (Labial, labial o LABIAL)';
+            }
+        }
+    </script>
+</body>
+</html>
